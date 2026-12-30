@@ -54,7 +54,7 @@ remuki-loongson/
 │   └── tools/               板端 NCNN 抓图/推理小工具（板端编译）
 ├── scripts/
 │   ├── check_env.sh         环境自检（主机工具链、依赖库、板卡连通性）
-│   └── analysis/            离线日志分析（速度环、陀螺仪、实测抓包）
+│   └── analysis/            日志分析（速度环、陀螺仪、弯道诊断与 UDP 接收）
 ├── docs/                    文档（见 docs/README.md）
 ├── debug/                   现场联调脚本与采集数据（实验产物，不参与构建）
 ├── vendor/                  官方 SDK V2.1.0 原始包，只作参考，不进构建
@@ -69,6 +69,8 @@ remuki-loongson/
 ---
 
 ## 3. 构建与部署
+
+回放历史日志或接收开发板的转向遥测可参阅[弯道诊断使用说明](scripts/analysis/README.md)。离线分析无需编译车端程序。
 
 ### 环境要求
 
