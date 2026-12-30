@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "${ROOT_DIR}"
 
 TOOLCHAIN="${ROOT_DIR}/tools/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.6"
 CXX="${TOOLCHAIN}/bin/loongarch64-linux-gnu-g++"
-OUT="${ROOT_DIR}/board_tools/ncnn_capture_infer_main"
+OUT="${ROOT_DIR}/board/tools/ncnn_capture_infer_main"
 
 export PKG_CONFIG_PATH="${ROOT_DIR}/tools/LQ_Dep_libs/opencv_install/lib/pkgconfig:${ROOT_DIR}/tools/LQ_Dep_libs/ncnn_install/lib/pkgconfig"
 
@@ -25,7 +25,7 @@ read -r -a NCNN_LIBS <<< "$(pkg-config --libs ncnn)"
   -Ilibraries/drv/inc \
   "${CV_CFLAGS[@]}" \
   "${NCNN_CFLAGS[@]}" \
-  board_tools/ncnn_capture_infer_main.cpp \
+  board/tools/ncnn_capture_infer_main.cpp \
   user_app/src/red_marker_detect.cpp \
   -Llibraries/drv/src \
   -llqncnn \

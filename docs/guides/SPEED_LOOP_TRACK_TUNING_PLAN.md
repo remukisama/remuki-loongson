@@ -39,7 +39,7 @@ Do not increase speed or duration until one short round proves stable encoder fe
 After each short forward-only run, analyze the collected UDP log with:
 
 ```bash
-python3 analyze_speed_tune_log.py /mnt/c/tmp/<speed_tune_log>.log
+python3 scripts/analysis/analyze_speed_tune_log.py /mnt/c/tmp/<speed_tune_log>.log
 ```
 
 The helper reports forward encoder validity, target/speed peak, RMSE, wheel mismatch, PWM saturation, stop reason, and conservative next `kSpeedPidP` / `kSpeedPidI` suggestions. Do not apply suggestions when `suggest_reason=encoder_invalid_do_not_tune_pi`; fix encoder validity first.
